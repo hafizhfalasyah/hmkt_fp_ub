@@ -1,0 +1,23 @@
+# =========================================
+# .htaccess untuk menaikkan limit upload
+# =========================================
+
+# Aktifkan mode rewrite (kalau perlu)
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+</IfModule>
+
+# Batas maksimal upload file
+php_value upload_max_filesize 20M
+
+# Batas maksimal total data POST
+php_value post_max_size 25M
+
+# Maksimal execution time (detik)
+php_value max_execution_time 300
+
+# Maksimal input parsing time (detik)
+php_value max_input_time 300
+
+# Maksimal jumlah file upload per request
+php_value max_file_uploads 50

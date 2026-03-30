@@ -1,0 +1,317 @@
+@import url('https://fonts.googleapis.com/css2?family=Averia+Libre:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+    font-family: "Averia Libre", serif;
+}
+
+.navbar-fixed {
+    @apply fixed z-[9999] bg-white;
+    backdrop-filter: blur(5px);
+    box-shadow: inset 0 -1px 0 0 rgba(0, 0, 0, 0.2);
+}
+
+.hamburger-line {
+    @apply w-[30px] h-[2px] my-2 block bg-[#303129];
+}
+
+.hamburger-active > span:nth-child(1) {
+    @apply rotate-45;
+}
+
+.hamburger-active > span:nth-child(2) {
+    @apply scale-0;
+}
+
+.hamburger-active > span:nth-child(3) {
+    @apply -rotate-45;
+}
+
+@layer utilities {
+    .nav::after {
+        content: '';
+        position: absolute;
+        bottom: 1px;
+        left: 0;
+        width: 0;
+        height: 2.5px;
+        background-color: #4C662B;
+        transition: width 0.5s ease;
+    }
+
+    .nav:hover::after {
+        width: 100%;
+    }
+
+    .nav-drop::after {
+        content: '';
+        position: absolute;
+        bottom: -6px;
+        left: 0;
+        width: 0;
+        height: 2.5px;
+        background-color: #4C662B;
+        transition: width 0.5s ease;
+    }
+
+    .nav-drop:hover::after {
+        width: 100%;
+    }
+
+    .active::after {
+        width: 100%;
+    }
+}
+
+@layer components {
+    .WA_Chat_Widget *{
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", sans-serif;
+    }
+    .WA_Chat_Widget .WA_FloatingButton{
+        position: fixed;
+        width: 70px;
+        height: 70px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        box-shadow: 0 4px 10px 0px rgba(0, 0, 0, 0.185);
+        border-radius: 50%;
+        background: #fff;
+        cursor: pointer;
+        z-index: 1000;
+    }
+    .WA_Chat_Widget .WA_FloatingButton svg{
+        width: 40px;
+        height: 40px;
+        fill: #4fce5d;
+    }
+    .WA_Chat_Widget[data-position^="top-"] .WA_FloatingButton{
+        top: 20px;
+    }
+    .WA_Chat_Widget[data-position^="bottom-"] .WA_FloatingButton{
+        bottom: 20px;
+    }
+    .WA_Chat_Widget[data-position$="-left"] .WA_FloatingButton{
+        left: 20px;
+    }
+    .WA_Chat_Widget[data-position$="-right"] .WA_FloatingButton{
+        right: 20px;
+    }
+    .WA_Chat_Widget[data-position$="-center"] .WA_FloatingButton{
+        left: 50%;
+        transform: translateX(-50%);
+    }
+    .WA_Chat_Widget[data-position^="top-"] .WA_ChatBox{
+        top: 110px;
+    }
+    .WA_Chat_Widget[data-position^="bottom-"] .WA_ChatBox{
+        bottom: 110px;
+    }
+    .WA_Chat_Widget[data-position$="-left"] .WA_ChatBox{
+        left: 30px;
+    }
+    .WA_Chat_Widget[data-position$="-right"] .WA_ChatBox{
+        right: 30px;
+    }
+    .WA_Chat_Widget[data-position$="-center"] .WA_ChatBox{
+        left: 50%;
+        transform: translateX(-50%);
+    }
+    .WA_Chat_Widget .WA_ChatBox {
+        position: fixed;
+        width: 360px;
+        max-width: 90%;
+        height: auto;
+        overflow: hidden;
+        border-radius: 8px;
+        background-color: #fff;
+        box-shadow: 0 5px 25px 0px rgba(0, 0, 0, 0.1);
+        display: none; /* Default hidden */
+        opacity: 0;
+        transform: translateY(20px);
+        transition: opacity 0.3s ease-out, transform 0.3s ease-out;
+    }
+    .WA_Chat_Widget .WA_ChatBox.show {
+        display: block;
+        opacity: 1;
+        transform: translateY(0);
+    }
+    .WA_Chat_Widget .WA_ChatBox.hide {
+        opacity: 0;
+        transform: translateY(20px);
+    }    
+    .WA_Chat_Widget .WA_ChatBox .WA_ChatBox_Header{
+        width: auto;
+        background: #095e54;
+        padding: 20px;
+        display: flex;
+        justify-content: flex-start;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+    .WA_Chat_Widget .WA_ChatBox .WA_ChatBox_Header .avatarBox{
+        width: 65px;
+        height: 65px;
+        border-radius: 50%;
+        overflow: hidden;
+    }
+    .WA_Chat_Widget .WA_ChatBox .WA_ChatBox_Header .avatarBox img{
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+    .WA_Chat_Widget .WA_ChatBox .WA_ChatBox_Header .infoBox .name{
+        color: #fff;
+        font-weight: 600;
+    }
+    .WA_Chat_Widget .WA_ChatBox .WA_ChatBox_Header .infoBox .answer_time{
+        color: #e4e4e4;
+        font-size: 14px;
+    }
+    .WA_Chat_Widget .WA_ChatBox .WA_ChatBox_Header .WA_Close {
+        background: transparent;
+        color: #fff;
+        border: none;
+        outline: none;
+        font-size: 20px;
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        cursor: pointer;
+        transition: transform 0.2s ease, fill 0.3s ease;
+    }
+    .WA_Chat_Widget .WA_ChatBox .WA_ChatBox_Header .WA_Close:hover svg {
+        fill: #ff4d4d; /* Warna merah saat hover */
+        transform: scale(1.2); /* Sedikit membesar */
+    }    
+    .WA_Chat_Widget .WA_ChatBox .WA_ChatBox_Header .WA_Close svg{
+        fill: #ffff;
+    }
+    .WA_Chat_Widget .WA_ChatBox .WA_ChatBox_Body{
+        padding: 20px;
+        background: #e6ddd4;
+        position: relative;
+    }
+    .WA_Chat_Widget .WA_ChatBox .WA_ChatBox_Body::before{
+        content: '';
+        position: absolute;
+        top: 0px;
+        left: 0px;
+        width: 100%;
+        height: 100%;
+        background: url(/img/wa_bg.jpg);
+        opacity: 0.1;
+        z-index: 0;
+    }
+    .WA_Chat_Widget .WA_ChatBox .WA_ChatBox_Body .message{
+        max-width: 280px;
+        background: #fff;
+        padding: 20px;
+        padding-top: 10px;
+        border-radius: 8px;
+        z-index: 1;
+        position: relative;
+    }
+    .WA_Chat_Widget .WA_ChatBox .WA_ChatBox_Body .message::before{
+        content: '';
+        position: absolute;
+        width: 20px;
+        height: 20px;
+        background: #fff;
+        left: -10px;
+        top: 0px;
+        border-radius: 3px;
+        clip-path: polygon(100% 0, 0 0, 100% 100%);
+    }
+    .WA_Chat_Widget .WA_ChatBox .WA_ChatBox_Body .message .username{
+        color: darkgray;
+        font-weight: 500;
+    }
+    .WA_Chat_Widget .WA_ChatBox .WA_ChatBox_Body .message .message_content{
+        font-size: 14px;
+        color: #000;
+    }
+    .WA_Chat_Widget .WA_ChatBox .WA_ChatBox_Footer{
+        padding: 20px;
+        background-color: #fff;
+        width: 100%;
+    }
+    .WA_Chat_Widget .WA_ChatBox .WA_ChatBox_Footer .btn{
+        width: 100%;
+        outline: none;
+        border: none;
+        padding: 10px;
+        border-radius: 1000px;
+        font-size: 16px;
+        cursor: pointer;
+        text-decoration: none;
+    }
+    .WA_Chat_Widget .WA_ChatBox .WA_ChatBox_Footer .btn.btn-whatsapp {
+        background: #095e54;
+        color: #fff;
+        display: block;
+        text-align: center;
+        transition: background 0.3s ease, transform 0.2s ease;
+    }
+    .WA_Chat_Widget .WA_ChatBox .WA_ChatBox_Footer .btn.btn-whatsapp:hover {
+        background: #0ba874; /* Warna hijau lebih terang */
+        transform: scale(1.05); /* Sedikit membesar */
+    }
+    /* Media Query untuk ukuran layar berbeda */
+    @media screen and (max-width: 768px) {
+        .WA_Chat_Widget .WA_FloatingButton {
+            width: 55px;
+            height: 55px;
+        }
+
+        .WA_Chat_Widget .WA_FloatingButton svg {
+            width: 30px;
+            height: 30px;
+        }
+
+        .WA_Chat_Widget .WA_ChatBox {
+            width: 80%;
+            max-width: 320px;
+            bottom: 80px;
+        }
+    }
+
+    @media screen and (max-width: 480px) {
+        .WA_Chat_Widget .WA_FloatingButton {
+            width: 50px;
+            height: 50px;
+        }
+
+        .WA_Chat_Widget .WA_FloatingButton svg {
+            width: 28px;
+            height: 28px;
+        }
+
+        .WA_Chat_Widget .WA_ChatBox {
+            width: 90%;
+            max-width: 300px;
+            bottom: 70px;
+        }
+
+        .WA_Chat_Widget .WA_ChatBox .WA_ChatBox_Header {
+            padding: 15px;
+            gap: 10px;
+        }
+
+        .WA_Chat_Widget .WA_ChatBox .WA_ChatBox_Header .avatarBox {
+            width: 50px;
+            height: 50px;
+        }
+
+        .WA_Chat_Widget .WA_ChatBox .WA_ChatBox_Body {
+            padding: 15px;
+        }
+    }
+}
