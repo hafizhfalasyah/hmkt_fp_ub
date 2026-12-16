@@ -1,9 +1,9 @@
 <?php
     require_once __DIR__ . "/includes/helpers.php";
-    require_admin();
 
     // Memasukkan file koneksi database
     require_once __DIR__ . "/../config.php";
+    require_admin();
 
     // Ambil nama admin berdasarkan sesi login
     $admin_id = (int) ($_SESSION['admin_id'] ?? 0);
@@ -54,7 +54,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Beranda | Admin</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="../css/output.css" rel="stylesheet">
+    <script src="assets/admin.js" defer></script>
 </head>
 <body class="bg-gray-100 flex">
 

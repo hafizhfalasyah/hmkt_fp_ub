@@ -1,8 +1,8 @@
 <?php
     require_once __DIR__ . "/includes/helpers.php";
-    require_admin();
 
     require_once __DIR__ . "/../config.php";
+    require_admin();
 
     $upload_dir = __DIR__ . "/merchandise/";
     $upload_prefix = "merchandise/";
@@ -161,30 +161,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Merchandise | Admin</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="../css/output.css" rel="stylesheet">
     <script src="assets/image-upload.js" defer></script>
-    <script>
-        function addSizeInput() {
-            const container = document.getElementById("size-container");
-            const input = document.createElement("input");
-            input.type = "text";
-            input.name = "sizes[]";
-            input.placeholder = "Ukuran (M, L, XL, dll)";
-            input.maxLength = 50;
-            input.classList.add("border", "p-2", "mr-2", "mt-2");
-            container.appendChild(input);
-        }
-
-        function addImageInput() {
-            const container = document.getElementById("image-container");
-            const input = document.createElement("input");
-            input.type = "file";
-            input.name = "photos[]";
-            input.accept = "image/jpeg,image/png,image/webp,image/gif";
-            input.classList.add("border", "p-2", "mr-2", "mt-2");
-            container.appendChild(input);
-        }
-    </script>
+    <script src="assets/admin.js" defer></script>
 </head>
 <body class="bg-gray-100 flex">
     <?php include __DIR__ . "/includes/sidebar.php"; ?>
@@ -207,7 +186,7 @@
             <div id="size-container">
                 <input type="text" name="sizes[]" placeholder="Ukuran (M, L, XL, dll)" required maxlength="50" class="border p-2 mr-2">
             </div>
-            <button type="button" onclick="addSizeInput()" class="bg-green-500 text-white px-4 py-2 rounded mt-2">+ Tambah Ukuran</button>
+            <button type="button" data-add-size class="bg-green-500 text-white px-4 py-2 rounded mt-2">+ Tambah Ukuran</button>
 
             <br><br>
 
@@ -215,7 +194,7 @@
             <div id="image-container">
                 <input type="file" name="photos[]" accept="image/jpeg,image/png,image/webp,image/gif" required class="border p-2 mt-2">
             </div>
-            <button type="button" onclick="addImageInput()" class="bg-green-500 text-white px-4 py-2 rounded mt-2">+ Tambah Gambar</button>
+            <button type="button" data-add-image class="bg-green-500 text-white px-4 py-2 rounded mt-2">+ Tambah Gambar</button>
 
             <br><br>
 
@@ -251,7 +230,7 @@
                         <td class="px-4 py-2"><?php echo e($row['price']); ?></td>
                         <td class="px-4 py-2"><?php echo e($row['sizes']); ?></td>
                         <td class="px-4 py-2">
-                            <a href="?delete=<?php echo (int) $row['id']; ?>&<?php echo csrf_query(); ?>" onclick="return confirm('Yakin ingin menghapus?')" class="bg-red-500 text-white px-4 py-2 rounded">Hapus</a>
+                            <a href="?delete=<?php echo (int) $row['id']; ?>&<?php echo csrf_query(); ?>" data-confirm="Yakin ingin menghapus?" class="bg-red-500 text-white px-4 py-2 rounded">Hapus</a>
                         </td>
                     </tr>
                 <?php endwhile; ?>

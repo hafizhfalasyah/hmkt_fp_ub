@@ -59,7 +59,9 @@ In addition, the system integrates external tools such as Google Forms and Whats
 - MySQL / MariaDB with the `mysqli` and `fileinfo` extensions. Import `database/hmkt_ub.sql`, then create the first admin manually (`password_hash(..., PASSWORD_BCRYPT)`).
 - Database settings live in `config.php` (or the `DB_HOST`, `DB_USER`, `DB_PASS`, `DB_NAME` environment variables). Do not overwrite the server's `config.php` when deploying.
 - Admin image uploads are compressed in the browser; PDF uploads and total request size are bound by `upload_max_filesize` / `post_max_size` (`admin/.user.ini`, `admin/.htaccess`).
-- Upload folders block script execution. Register new admins only from the dashboard (login required).
+- Upload folders block script execution. Register new admins only from the dashboard (login required); change passwords and remove admins in **Akun Admin**.
+- No third-party scripts: Tailwind CSS is compiled locally (`npx tailwindcss@3.4.17 -i css/input.css -o css/output.css --minify`) and AOS / Swiper / Ionicons are self-hosted in `vendor/`.
+- See [SECURITY.md](SECURITY.md) for the production checklist and recommended `.htaccess` rules.
 
 ---
 

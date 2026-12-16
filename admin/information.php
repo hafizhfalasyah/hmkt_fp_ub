@@ -1,9 +1,9 @@
 <?php
     require_once __DIR__ . "/includes/helpers.php";
-    require_admin();
 
     // Koneksi database
     require_once __DIR__ . "/../config.php";
+    require_admin();
 
     // Folder untuk menyimpan gambar
     $upload_dir = __DIR__ . "/information/";
@@ -176,8 +176,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Informasi | Admin</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="../css/output.css" rel="stylesheet">
     <script src="assets/image-upload.js" defer></script>
+    <script src="assets/admin.js" defer></script>
 </head>
 <body class="bg-gray-100 flex">
     <?php include __DIR__ . "/includes/sidebar.php"; ?>
@@ -235,7 +236,7 @@
                         <td class="px-4 py-2"><?php echo nl2br(e(plain_text($row['description']))); ?></td>
                         <td class="px-4 py-2">
                             <a href="?edit=<?php echo (int) $row['id']; ?>" class="bg-yellow-500 text-white px-2 py-1 rounded">Edit</a>
-                            <a href="?delete=<?php echo (int) $row['id']; ?>&<?php echo csrf_query(); ?>" onclick="return confirm('Yakin ingin menghapus?');" class="bg-red-500 text-white px-2 py-1 rounded">Hapus</a>
+                            <a href="?delete=<?php echo (int) $row['id']; ?>&<?php echo csrf_query(); ?>" data-confirm="Yakin ingin menghapus?" class="bg-red-500 text-white px-2 py-1 rounded">Hapus</a>
                         </td>
                     </tr>
                 <?php endwhile; ?>

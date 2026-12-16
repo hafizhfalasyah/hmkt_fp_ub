@@ -45,7 +45,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= htmlspecialchars($merchandise['merch_name']) ?> | HMKT FP UB</title>
     
-    <script src="https://cdn.tailwindcss.com"></script>
 
     <!-- ICON -->
     <link rel="shortcut icon" href="/img/" type="image/x-icon">
@@ -54,10 +53,10 @@
     <link href="/css/input.css" rel="stylesheet">
     <link href="/css/output.css" rel="stylesheet">
 
-    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <link rel="stylesheet" href="/vendor/aos/aos.css" />
 
     <!-- Swiper.js CSS -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper/swiper-bundle.min.css">
+    <link rel="stylesheet" href="/vendor/swiper/swiper-bundle.min.css">
 
     <style>
         .swiper-button-next, .swiper-button-prev {
@@ -218,7 +217,7 @@
 
                 <!-- Tombol Pesan Sekarang -->
                 <div class="mt-6 flex space-x-4">
-                    <a href="https://wa.me/+6287700331903" id="orderButton" target="_blank" 
+                    <a href="https://wa.me/+6287700331903" id="orderButton" target="_blank" rel="noopener noreferrer" 
                         class="flex cursor-pointer items-center px-6 py-3 bg-[#111f00] text-[#CFEDA1] text-lg font-bold rounded-lg hover:shadow-lg hover:opacity-80 transition duration-300 ease-in-out">
                         🛒 Pesan Sekarang
                     </a>
@@ -256,19 +255,19 @@
                     <h3 class="font-semibold text-lg mb-2.5 text-left xl:font-extrabold xl:text-2xl xl:mb-4">Sosial Media</h3>
                     <ul>
                         <li>
-                            <a href="https://www.instagram.com/hmkt_fpub?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" class="inline-block text-sm text-[#303129] hover:text-[#374e14] xl:text-lg">Instagram</a>
+                            <a href="https://www.instagram.com/hmkt_fpub?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer" class="inline-block text-sm text-[#303129] hover:text-[#374e14] xl:text-lg">Instagram</a>
                         </li>
                         <li>
-                            <a href="https://www.linkedin.com/in/hmkt-fp-ub-bb5402314/" target="_blank" class="inline-block text-sm text-[#303129] hover:text-[#374e14] xl:text-lg">Linkedin</a>
+                            <a href="https://www.linkedin.com/in/hmkt-fp-ub-bb5402314/" target="_blank" rel="noopener noreferrer" class="inline-block text-sm text-[#303129] hover:text-[#374e14] xl:text-lg">Linkedin</a>
                         </li>
                         <li>
-                            <a href="https://www.youtube.com/@hmkt_fpub" target="_blank" class="inline-block text-sm text-[#303129] hover:text-[#374e14] xl:text-lg">Youtube</a>
+                            <a href="https://www.youtube.com/@hmkt_fpub" target="_blank" rel="noopener noreferrer" class="inline-block text-sm text-[#303129] hover:text-[#374e14] xl:text-lg">Youtube</a>
                         </li>
                         <li>
-                            <a href="https://www.tiktok.com/@hmkt.fp.ub" target="_blank" class="inline-block text-sm text-[#303129] hover:text-[#374e14] xl:text-lg">Tiktok</a>
+                            <a href="https://www.tiktok.com/@hmkt.fp.ub" target="_blank" rel="noopener noreferrer" class="inline-block text-sm text-[#303129] hover:text-[#374e14] xl:text-lg">Tiktok</a>
                         </li>
                         <li>
-                            <a href="https://x.com/hmkt_fpub" target="_blank" class="inline-block text-sm text-[#303129] hover:text-[#374e14] xl:text-lg">X</a>
+                            <a href="https://x.com/hmkt_fpub" target="_blank" rel="noopener noreferrer" class="inline-block text-sm text-[#303129] hover:text-[#374e14] xl:text-lg">X</a>
                         </li>
                     </ul>
                 </div>
@@ -318,7 +317,7 @@
                 </div>
             </div>
             <div class="WA_ChatBox_Footer">
-                <a class="btn btn-whatsapp text-white" href="https://wa.me/+62895630648778" target="_blank">Chat Sekarang</a>
+                <a class="btn btn-whatsapp text-white" href="https://wa.me/+62895630648778" target="_blank" rel="noopener noreferrer">Chat Sekarang</a>
             </div>
         </div>
         <div class="WA_FloatingButton hover:shadow-lg" onclick="toggleChatbox()">
@@ -358,35 +357,8 @@
         }
     </script>
 
-    <!-- Google Form JS -->
-    <!-- <script>
-        document.getElementById('orderButton').addEventListener('click', function(event) {
-            let selectedSize = document.querySelector('input[name="size"]:checked');
-            let quantity = document.getElementById('quantity').value;
-            
-            if (!selectedSize) {
-                alert("Pilih ukuran terlebih dahulu!");
-                event.preventDefault();
-                return;
-            }
-
-            let size = encodeURIComponent(selectedSize.value);
-            let merchName = encodeURIComponent("<?= $merchandise['merch_name'] ?>");
-            let price = "<?= number_format($merchandise['price'], 0, ',', '.') ?>";
-            let totalPrice = encodeURIComponent("Rp" + (parseInt(price.replace(/\./g, '')) * quantity).toLocaleString('id-ID'));
-
-            let googleFormUrl = "https://docs.google.com/forms/d/e/1FAIpQLSfi4k286MVsuF1EiD3ZdfxacMV6BdLZb4PKIram9XhGp7SmNA/viewform?usp=pp_url" +
-                "&entry.356041170=" + merchName +
-                "&entry.1093937199=" + totalPrice +
-                "&entry.170961155=" + size +
-                "&entry.80309589=" + encodeURIComponent(quantity);
-
-            this.href = googleFormUrl;
-        });
-    </script> -->
-
     <!-- Swiper.js JS -->
-    <script src="https://cdn.jsdelivr.net/npm/swiper/swiper-bundle.min.js"></script>
+    <script src="/vendor/swiper/swiper-bundle.min.js"></script>
     <script>
         var swiper = new Swiper(".mySwiper", {
             loop: true,
@@ -403,10 +375,10 @@
     </script>
 
     <!-- Ionicons -->
-    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
-    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <script type="module" src="/vendor/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="/vendor/ionicons/ionicons.js"></script>
 
-    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script src="/vendor/aos/aos.js"></script>
     <script>
       AOS.init();
     </script>

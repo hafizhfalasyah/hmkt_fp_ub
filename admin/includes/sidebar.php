@@ -10,6 +10,7 @@ $menu_items = [
     'information' => ['information.php', 'ℹ️ Informasi'],
     'study_group' => ['study_group.php', '📚 Kelompok Studi'],
     'merchandise' => ['merchandise.php', '🎁 Merchandise'],
+    'account'     => ['account.php',     '👤 Akun Admin'],
 ];
 ?>
 <aside class="w-64 bg-blue-900 text-white h-screen p-6 fixed">

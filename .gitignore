@@ -12,3 +12,6 @@ error_log
 Thumbs.db
 .vscode/
 .idea/
+
+# Cache runtime (catatan percobaan login)
+admin/includes/cache/

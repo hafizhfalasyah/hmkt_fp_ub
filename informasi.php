@@ -23,13 +23,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Informasi | HMKT FP UB</title>
     
-    <script src="https://cdn.tailwindcss.com"></script>
 
     <!-- CSS -->
     <link href="/css/input.css" rel="stylesheet">
     <link href="/css/output.css" rel="stylesheet">
 
-    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <link rel="stylesheet" href="/vendor/aos/aos.css" />
 
     <style>
         .carousel-slide {
@@ -235,19 +234,19 @@
                     <h3 class="font-semibold text-lg mb-2.5 text-left xl:font-extrabold xl:text-2xl xl:mb-4">Sosial Media</h3>
                     <ul>
                         <li>
-                            <a href="https://www.instagram.com/hmkt_fpub?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" class="inline-block text-sm text-[#303129] hover:text-[#374e14] xl:text-lg">Instagram</a>
+                            <a href="https://www.instagram.com/hmkt_fpub?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer" class="inline-block text-sm text-[#303129] hover:text-[#374e14] xl:text-lg">Instagram</a>
                         </li>
                         <li>
-                            <a href="https://www.linkedin.com/in/hmkt-fp-ub-bb5402314/" target="_blank" class="inline-block text-sm text-[#303129] hover:text-[#374e14] xl:text-lg">Linkedin</a>
+                            <a href="https://www.linkedin.com/in/hmkt-fp-ub-bb5402314/" target="_blank" rel="noopener noreferrer" class="inline-block text-sm text-[#303129] hover:text-[#374e14] xl:text-lg">Linkedin</a>
                         </li>
                         <li>
-                            <a href="https://www.youtube.com/@hmkt_fpub" target="_blank" class="inline-block text-sm text-[#303129] hover:text-[#374e14] xl:text-lg">Youtube</a>
+                            <a href="https://www.youtube.com/@hmkt_fpub" target="_blank" rel="noopener noreferrer" class="inline-block text-sm text-[#303129] hover:text-[#374e14] xl:text-lg">Youtube</a>
                         </li>
                         <li>
-                            <a href="https://www.tiktok.com/@hmkt.fp.ub" target="_blank" class="inline-block text-sm text-[#303129] hover:text-[#374e14] xl:text-lg">Tiktok</a>
+                            <a href="https://www.tiktok.com/@hmkt.fp.ub" target="_blank" rel="noopener noreferrer" class="inline-block text-sm text-[#303129] hover:text-[#374e14] xl:text-lg">Tiktok</a>
                         </li>
                         <li>
-                            <a href="https://x.com/hmkt_fpub" target="_blank" class="inline-block text-sm text-[#303129] hover:text-[#374e14] xl:text-lg">X</a>
+                            <a href="https://x.com/hmkt_fpub" target="_blank" rel="noopener noreferrer" class="inline-block text-sm text-[#303129] hover:text-[#374e14] xl:text-lg">X</a>
                         </li>
                     </ul>
                 </div>
@@ -297,7 +296,7 @@
                 </div>
             </div>
             <div class="WA_ChatBox_Footer">
-                <a class="btn btn-whatsapp text-white" href="https://wa.me/+62895630648778" target="_blank">Chat Sekarang</a>
+                <a class="btn btn-whatsapp text-white" href="https://wa.me/+62895630648778" target="_blank" rel="noopener noreferrer">Chat Sekarang</a>
             </div>
         </div>
         <div class="WA_FloatingButton hover:shadow-lg" onclick="toggleChatbox()">
@@ -338,10 +337,10 @@
     <script src="/js/script.js"></script>
 
     <!-- Ionicons -->
-    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
-    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <script type="module" src="/vendor/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="/vendor/ionicons/ionicons.js"></script>
 
-    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script src="/vendor/aos/aos.js"></script>
     <script>
       AOS.init();
     </script>

@@ -1,8 +1,8 @@
 <?php
     require_once __DIR__ . "/includes/helpers.php";
     // Pendaftaran admin baru hanya boleh dilakukan oleh admin yang sudah login.
-    require_admin();
     require_once __DIR__ . "/../config.php";
+    require_admin();
 
     if ($_SERVER["REQUEST_METHOD"] == "POST") {
         csrf_guard('register.php', $_POST['csrf_token'] ?? null);
@@ -18,8 +18,8 @@
             $error = "Format email tidak valid!";
         } elseif (mb_strlen($name) > 100 || mb_strlen($email) > 100) {
             $error = "Nama dan email maksimal 100 karakter!";
-        } elseif (strlen($password) < 8) {
-            $error = "Password minimal 8 karakter!";
+        } elseif (strlen($password) < MIN_PASSWORD_LENGTH) {
+            $error = "Password minimal " . MIN_PASSWORD_LENGTH . " karakter!";
         } else {
             // Cek apakah email sudah terdaftar
             $stmt = $conn->prepare("SELECT id FROM admin WHERE email = ?");
@@ -55,7 +55,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Register Admin</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="../css/output.css" rel="stylesheet">
 </head>
 <body class="flex items-center justify-center h-screen bg-gray-100">
     <div class="bg-white p-8 rounded-lg shadow-lg w-96">
@@ -77,7 +77,7 @@
             </div>
             <div>
                 <label for="password" class="block text-sm font-medium text-gray-700">Password</label>
-                <input type="password" id="password" name="password" required minlength="8" class="mt-1 block w-full p-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500">
+                <input type="password" id="password" name="password" required minlength="10" class="mt-1 block w-full p-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500">
             </div>
             <button type="submit" class="w-full bg-blue-500 text-white py-2 rounded-lg hover:bg-blue-600 transition">Daftarkan Admin</button>
         </form>

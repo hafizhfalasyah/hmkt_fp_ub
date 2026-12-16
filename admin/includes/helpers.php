@@ -8,8 +8,26 @@
 // Sesi & autentikasi
 // ---------------------------------------------------------------------------
 
+/** Header keamanan untuk seluruh halaman admin (CSP ketat: hanya skrip dari domain sendiri). */
+function admin_security_headers(): void
+{
+    if (headers_sent()) {
+        return;
+    }
+    header("Content-Security-Policy: default-src 'self'; script-src 'self'; "
+        . "style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; "
+        . "img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; "
+        . "base-uri 'self'; form-action 'self'; frame-ancestors 'none'");
+    header('X-Frame-Options: DENY');
+    header('X-Robots-Tag: noindex, nofollow');
+    // Halaman admin memuat data sensitif: jangan disimpan di cache browser/proxy.
+    header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
+    header('Pragma: no-cache');
+}
+
 function admin_session_start(): void
 {
+    admin_security_headers();
     if (session_status() === PHP_SESSION_NONE) {
         $https = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
             || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https');
@@ -53,14 +71,158 @@ function php_security_notice(): ?string
     return null;
 }
 
+/** Panjang minimal password admin. */
+const MIN_PASSWORD_LENGTH = 10;
+
+/** Batas waktu sesi admin (detik). */
+const ADMIN_IDLE_TIMEOUT = 3600;      // 1 jam tanpa aktivitas
+const ADMIN_ABSOLUTE_TIMEOUT = 43200; // maksimal 12 jam sejak login
+
+/** Sidik jari hash password: sesi otomatis tidak berlaku bila password diganti/akun dihapus. */
+function password_fingerprint(string $password_hash): string
+{
+    return hash('sha256', $password_hash);
+}
+
+function destroy_admin_session(): void
+{
+    $_SESSION = [];
+    if (ini_get('session.use_cookies')) {
+        $p = session_get_cookie_params();
+        setcookie(session_name(), '', [
+            'expires'  => time() - 42000,
+            'path'     => $p['path'],
+            'domain'   => $p['domain'],
+            'secure'   => $p['secure'],
+            'httponly' => $p['httponly'],
+            'samesite' => $p['samesite'] ?: 'Lax',
+        ]);
+    }
+    if (session_status() === PHP_SESSION_ACTIVE) {
+        session_destroy();
+    }
+}
+
+/**
+ * Wajib login. Memeriksa timeout sesi dan memastikan akun masih ada serta password-nya
+ * belum berubah sejak sesi dibuat (sesi lama/curian otomatis tidak berlaku lagi).
+ * Panggil setelah config.php dimuat ($conn tersedia).
+ */
 function require_admin(): void
 {
+    global $conn;
     admin_session_start();
-    if (empty($_SESSION['admin_logged_in'])) {
+
+    $valid = !empty($_SESSION['admin_logged_in']) && !empty($_SESSION['admin_id']);
+
+    if ($valid) {
+        $now = time();
+        if ($now - (int) ($_SESSION['last_active'] ?? 0) > ADMIN_IDLE_TIMEOUT
+            || $now - (int) ($_SESSION['login_time'] ?? 0) > ADMIN_ABSOLUTE_TIMEOUT) {
+            $valid = false;
+        }
+    }
+
+    if ($valid && isset($conn)) {
+        $stmt = $conn->prepare("SELECT password FROM admin WHERE id = ?");
+        $id = (int) $_SESSION['admin_id'];
+        $stmt->bind_param("i", $id);
+        $stmt->execute();
+        $row = $stmt->get_result()->fetch_assoc();
+        $stmt->close();
+        if (!$row || !hash_equals((string) ($_SESSION['pwfp'] ?? ''), password_fingerprint($row['password']))) {
+            $valid = false;
+        }
+    }
+
+    if (!$valid) {
+        destroy_admin_session();
         header("Location: login.php");
         exit();
     }
+
+    $_SESSION['last_active'] = time();
 }
+
+// ---------------------------------------------------------------------------
+// Pembatasan percobaan login (brute-force) berbasis file, tanpa perubahan database
+// ---------------------------------------------------------------------------
+
+const THROTTLE_WINDOW = 900; // 15 menit
+
+function throttle_path(string $key): string
+{
+    return __DIR__ . '/cache/' . hash('sha256', $key) . '.json';
+}
+
+function throttle_read(string $key): array
+{
+    $file = throttle_path($key);
+    $data = is_file($file) ? json_decode((string) @file_get_contents($file), true) : null;
+    if (!is_array($data) || time() - (int) ($data['first'] ?? 0) > THROTTLE_WINDOW) {
+        return ['count' => 0, 'first' => 0];
+    }
+    return ['count' => (int) $data['count'], 'first' => (int) $data['first']];
+}
+
+/** Sisa detik pemblokiran (0 = tidak diblokir). */
+function throttle_blocked(string $key, int $max): int
+{
+    $state = throttle_read($key);
+    if ($state['count'] >= $max) {
+        return max(1, $state['first'] + THROTTLE_WINDOW - time());
+    }
+    return 0;
+}
+
+function throttle_hit(string $key): void
+{
+    $dir = __DIR__ . '/cache';
+    if (!is_dir($dir) && !@mkdir($dir, 0700, true) && !is_dir($dir)) {
+        error_log('[admin] throttle: folder cache tidak dapat dibuat');
+        return;
+    }
+    $fh = @fopen(throttle_path($key), 'c+');
+    if (!$fh) {
+        return;
+    }
+    if (flock($fh, LOCK_EX)) {
+        $state = json_decode((string) stream_get_contents($fh), true);
+        if (!is_array($state) || time() - (int) ($state['first'] ?? 0) > THROTTLE_WINDOW) {
+            $state = ['count' => 0, 'first' => time()];
+        }
+        $state['count'] = (int) $state['count'] + 1;
+        ftruncate($fh, 0);
+        rewind($fh);
+        fwrite($fh, json_encode($state));
+        fflush($fh);
+        flock($fh, LOCK_UN);
+    }
+    fclose($fh);
+
+    // Bersihkan catatan lama sesekali
+    if (random_int(1, 50) === 1) {
+        foreach (glob($dir . '/*.json') ?: [] as $old) {
+            if (filemtime($old) < time() - 86400) {
+                @unlink($old);
+            }
+        }
+    }
+}
+
+function throttle_reset(string $key): void
+{
+    @unlink(throttle_path($key));
+}
+
+function client_ip(): string
+{
+    // Hanya REMOTE_ADDR: header seperti X-Forwarded-For bisa dipalsukan klien.
+    return (string) ($_SERVER['REMOTE_ADDR'] ?? 'unknown');
+}
+
+/** Hash bcrypt acak untuk menyamakan waktu respon saat email tidak terdaftar. */
+const DUMMY_PASSWORD_HASH = '$2y$10$otq/KK0nSY5/iszKycXr5.rxcAvi.oQ1FzZgmpgxNdrrpOU1aEEbK';
 
 // ---------------------------------------------------------------------------
 // Output & redirect
@@ -251,6 +413,62 @@ function upload_error_message(int $code, string $label): string
     }
 }
 
+/** Batas resolusi gambar (piksel) untuk mencegah gambar bom yang menghabiskan memori. */
+const MAX_IMAGE_PIXELS = 36000000;
+
+/**
+ * Re-encode gambar dengan GD sehingga metadata (EXIF/GPS) hilang. Orientasi EXIF diterapkan lebih dulu.
+ * @return bool true jika berhasil menulis $target
+ */
+function reencode_image(string $source, string $mime, string $target): bool
+{
+    if (!function_exists('imagecreatefromstring') || !in_array($mime, ['image/jpeg', 'image/png', 'image/webp'], true)) {
+        return false;
+    }
+    @ini_set('memory_limit', '512M');
+    try {
+        $data = @file_get_contents($source);
+        $image = $data === false ? false : @imagecreatefromstring($data);
+        unset($data);
+        if (!$image) {
+            return false;
+        }
+
+        if ($mime === 'image/jpeg' && function_exists('exif_read_data')) {
+            $exif = @exif_read_data($source);
+            $angle = [3 => 180, 6 => -90, 8 => 90][(int) ($exif['Orientation'] ?? 1)] ?? 0;
+            if ($angle !== 0) {
+                $rotated = imagerotate($image, $angle, 0);
+                if ($rotated) {
+                    $image = $rotated;
+                }
+            }
+        }
+
+        if ($mime === 'image/png' || $mime === 'image/webp') {
+            imagealphablending($image, false);
+            imagesavealpha($image, true);
+        }
+
+        switch ($mime) {
+            case 'image/jpeg': $ok = imagejpeg($image, $target, 88); break;
+            case 'image/png':  $ok = imagepng($image, $target, 6); break;
+            default:           $ok = function_exists('imagewebp') && imagewebp($image, $target, 88);
+        }
+        unset($image);
+        if (!$ok && is_file($target)) {
+            @unlink($target);
+        }
+        return (bool) $ok;
+    } catch (Throwable $e) {
+        error_log('[admin] reencode_image: ' . $e->getMessage());
+        if (is_file($target)) {
+            @unlink($target);
+        }
+        return false;
+    }
+}
+
 /** Nama file aman: huruf/angka/titik/strip/underscore saja. */
 function safe_upload_name(string $original, string $extension): string
 {
@@ -296,9 +514,16 @@ function save_upload(array $file, string $dir, string $rel_prefix, array $allowe
         return [null, "$label harus berformat " . strtoupper(implode(', ', array_unique(array_values($allowed)))) . "."];
     }
 
-    // Untuk gambar, pastikan benar-benar bisa dibaca sebagai gambar.
-    if (strpos($mime, 'image/') === 0 && @getimagesize($tmp) === false) {
-        return [null, "$label bukan gambar yang valid."];
+    // Untuk gambar, pastikan benar-benar bisa dibaca sebagai gambar dan tidak berukuran ekstrem.
+    $dimensions = null;
+    if (strpos($mime, 'image/') === 0) {
+        $dimensions = @getimagesize($tmp);
+        if ($dimensions === false) {
+            return [null, "$label bukan gambar yang valid."];
+        }
+        if ($dimensions[0] * $dimensions[1] > MAX_IMAGE_PIXELS) {
+            return [null, "Resolusi $label terlalu besar (maksimal " . (MAX_IMAGE_PIXELS / 1000000) . " megapiksel)."];
+        }
     }
 
     if (!is_dir($dir) && !mkdir($dir, 0755, true) && !is_dir($dir)) {
@@ -306,9 +531,14 @@ function save_upload(array $file, string $dir, string $rel_prefix, array $allowe
     }
 
     $name = safe_upload_name((string) ($file['name'] ?? ''), $allowed[$mime]);
-    if (!move_uploaded_file($tmp, $dir . $name)) {
+
+    // Simpan ulang gambar (JPEG/PNG/WebP) lewat GD: membuang metadata EXIF (termasuk lokasi GPS)
+    // dan data tersisip lain. Jika GD tidak tersedia/gagal, simpan file asli yang sudah tervalidasi.
+    $saved = $dimensions !== null && reencode_image($tmp, $mime, $dir . $name);
+    if (!$saved && !move_uploaded_file($tmp, $dir . $name)) {
         return [null, "Server gagal menyimpan $label. Periksa izin tulis folder upload."];
     }
+    @chmod($dir . $name, 0644);
 
     return [$rel_prefix . $name, null];
 }
