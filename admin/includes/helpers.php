@@ -11,8 +11,46 @@
 function admin_session_start(): void
 {
     if (session_status() === PHP_SESSION_NONE) {
+        $https = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
+            || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https');
+
+        // Cookie sesi: tidak bisa dibaca JavaScript, tidak ikut request lintas-situs,
+        // hanya lewat HTTPS bila situs memakai HTTPS, dan ID sesi hanya dari cookie.
+        session_set_cookie_params([
+            'lifetime' => 0,
+            'path'     => '/',
+            'secure'   => $https,
+            'httponly' => true,
+            'samesite' => 'Lax',
+        ]);
+        ini_set('session.use_strict_mode', '1');
+        ini_set('session.use_only_cookies', '1');
         session_start();
     }
+}
+
+/**
+ * Peringatan jika versi PHP belum memuat perbaikan CVE-2026-109618 / CVE-2026-109619
+ * ("PHP2Shell", RCE kritis). Versi perbaikan: 8.5.12, 8.4.27, 8.3.36, 8.2.35.
+ * Mengembalikan null jika versi PHP sudah aman.
+ */
+function php_security_notice(): ?string
+{
+    $fixed = ['8.5' => '8.5.12', '8.4' => '8.4.27', '8.3' => '8.3.36', '8.2' => '8.2.35'];
+    $branch = PHP_MAJOR_VERSION . '.' . PHP_MINOR_VERSION;
+
+    if (isset($fixed[$branch])) {
+        if (version_compare(PHP_VERSION, $fixed[$branch], '>=')) {
+            return null;
+        }
+        return 'PHP ' . PHP_VERSION . ' belum memuat perbaikan celah kritis CVE-2026-109618/109619. '
+            . 'Perbarui minimal ke ' . $fixed[$branch] . ' (atau pilih versi PHP terbaru di MultiPHP Manager).';
+    }
+    if (version_compare(PHP_VERSION, '8.2.0', '<')) {
+        return 'PHP ' . PHP_VERSION . ' sudah tidak didukung dan rentan terhadap CVE-2026-109618/109619. '
+            . 'Segera pindah ke PHP 8.5 (atau 8.4/8.3 versi terbaru).';
+    }
+    return null;
 }
 
 function require_admin(): void

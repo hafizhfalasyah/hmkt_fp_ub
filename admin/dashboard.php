@@ -68,6 +68,12 @@
             <a href="register.php" class="bg-blue-500 text-white px-4 py-2 rounded text-sm">+ Tambah Admin</a>
         </div>
 
+        <?php if ($php_notice = php_security_notice()): ?>
+            <div role="alert" class="border bg-yellow-100 border-yellow-500 text-yellow-900 px-4 py-3 rounded mb-6">
+                <strong>Peringatan keamanan:</strong> <?php echo e($php_notice); ?>
+            </div>
+        <?php endif; ?>
+
         <?php echo flash_render(); ?>
 
         <!-- Dashboard Cards -->

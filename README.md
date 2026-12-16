@@ -53,6 +53,16 @@ In addition, the system integrates external tools such as Google Forms and Whats
 
 ---
 
+## ⚙️ Requirements & Security
+
+- **PHP 8.5** (recommended). Minimum patched versions: **8.5.12 / 8.4.27 / 8.3.36 / 8.2.35** — older builds are vulnerable to the critical RCE flaws CVE-2026-109618 and CVE-2026-109619 ("PHP2Shell"). The admin dashboard shows a warning when the server runs an unpatched PHP.
+- MySQL / MariaDB with the `mysqli` and `fileinfo` extensions. Import `database/hmkt_ub.sql`, then create the first admin manually (`password_hash(..., PASSWORD_BCRYPT)`).
+- Database settings live in `config.php` (or the `DB_HOST`, `DB_USER`, `DB_PASS`, `DB_NAME` environment variables). Do not overwrite the server's `config.php` when deploying.
+- Admin image uploads are compressed in the browser; PDF uploads and total request size are bound by `upload_max_filesize` / `post_max_size` (`admin/.user.ini`, `admin/.htaccess`).
+- Upload folders block script execution. Register new admins only from the dashboard (login required).
+
+---
+
 ## 🖼️ Screenshots
 
 ### [ Homepage ]
