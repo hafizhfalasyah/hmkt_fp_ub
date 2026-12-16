@@ -140,10 +140,18 @@
             </div>
         
             <div class="bg-[#111F00] w-full max-w-[17rem] rounded-[2rem] py-7 px-5 mt-5 mx-auto lg:max-w-[55rem] lg:px-7 xl:mt-20 xl:max-w-[90rem] xl:py-14 xl:px-20" data-aos="zoom-in" data-aos-duration="1000">
-                <?php $data = []; while ($row = $information_result->fetch_assoc()) { $data[] = $row; } ?>
+                <?php
+                    // Data lama tersimpan ter-encode (&quot; dll); decode agar tidak ter-escape dua kali.
+                    $data = [];
+                    while ($row = $information_result->fetch_assoc()) {
+                        $row['title'] = htmlspecialchars_decode((string) $row['title'], ENT_QUOTES);
+                        $row['description'] = htmlspecialchars_decode((string) $row['description'], ENT_QUOTES);
+                        $data[] = $row;
+                    }
+                ?>
                 <div id="carousel" class="flex flex-col lg:flex-row items-center">
                     <div class="w-full flex justify-center relative group">
-                        <img id="carousel-image" alt="<?= htmlspecialchars($data[0]['title']); ?>" src="<?= 'admin/' . htmlspecialchars($data[0]['photo']); ?>" class="w-full rounded-xl transition-transform duration-300 group-hover:scale-105">
+                        <img id="carousel-image" alt="<?= htmlspecialchars($data[0]['title']); ?>" src="<?= 'admin/' . htmlspecialchars($data[0]['photo'] ?? ''); ?>" class="w-full rounded-xl transition-transform duration-300 group-hover:scale-105">
                         <div class="absolute inset-0 flex justify-between items-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                             <button id="prev-btn" class="text-white text-4xl font-bold w-16 h-16 flex items-center justify-center shadow-lg hover:text-gray-300">&lt;</button>
                             <button id="next-btn" class="text-white text-4xl font-bold w-16 h-16 flex items-center justify-center shadow-lg hover:text-gray-300">&gt;</button>
@@ -188,7 +196,7 @@
                     }
                 ?>
                     <div class="<?php echo $cardClass; ?> rounded-[2rem] flex flex-col justify-between p-6 text-2xl font-bold text-white"
-                        style="background-image: linear-gradient(to top, rgba(0, 0, 0, 0.7) 5%, rgba(0, 0, 0, 0) 100%), url('admin/<?php echo htmlspecialchars($program['photo']); ?>'); background-size: cover; background-position: center;" 
+                        style="background-image: linear-gradient(to top, rgba(0, 0, 0, 0.7) 5%, rgba(0, 0, 0, 0) 100%), url('admin/<?php echo htmlspecialchars($program['photo'] ?? ''); ?>'); background-size: cover; background-position: center;" 
                         data-aos="<?php echo $animations[$index % count($animations)]; ?>" data-aos-duration="1000">
                         
                         <div class="flex justify-end">
@@ -244,7 +252,7 @@
                 ?>
                     <div class="<?= $warna ?> text-center py-10 px-5 rounded-3xl w-[25rem] xl:h-[30rem]" data-aos="fade-up" data-aos-duration="1000">
                         <p class="text-white text-2xl font-bold"><?= htmlspecialchars($position) ?></p>
-                        <img alt="<?= htmlspecialchars($name) ?>" class="rounded-lg bg-white mt-5 w-[15rem] mx-auto" src="<?= 'admin/' . htmlspecialchars($photo) ?>" />
+                        <img alt="<?= htmlspecialchars($name) ?>" class="rounded-lg bg-white mt-5 w-[15rem] mx-auto" src="<?= 'admin/' . htmlspecialchars($photo ?? '') ?>" />
                         <p class="text-white text-lg font-medium mt-5 pb-5 lg:text-2xl"><?= htmlspecialchars($name) ?></p>
                     </div>
                 <?php

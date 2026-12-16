@@ -5,17 +5,15 @@
     $information_result = $conn->query($information_query);
     $informations = $information_result->fetch_all(MYSQLI_ASSOC);
 
+    // Data lama tersimpan dalam bentuk ter-encode (&quot; dll); decode agar tidak ter-escape dua kali.
+    foreach ($informations as &$information_item) {
+        $information_item['title'] = htmlspecialchars_decode((string) $information_item['title'], ENT_QUOTES);
+        $information_item['description'] = htmlspecialchars_decode((string) $information_item['description'], ENT_QUOTES);
+    }
+    unset($information_item);
+
     $group_query = "SELECT * FROM study_group";
     $group_result = $conn->query($group_query);
-    
-    $desc = htmlspecialchars($group_row['description']);
-    $max_length = 110;
-    
-    if (mb_strlen($desc, 'UTF-8') > $max_length) {
-        echo mb_substr($desc, 0, $max_length, 'UTF-8') . ' ...';
-    } else {
-        echo $desc;
-    }
 ?>
 
 <!DOCTYPE html>
@@ -156,7 +154,7 @@
                 <?php while ($group_row = $group_result->fetch_assoc()): ?>
                     <div class="bg-white border border-[#B6B6B6] rounded-[2rem] shadow-custom px-10 py-10 flex flex-col items-center w-[300px] h-[450px]">
                         <div class="bg-[#D9D9D9] w-32 h-32 rounded-full flex items-center justify-center mb-4">
-                            <img class="rounded-full" src="<?= 'admin/' . htmlspecialchars($group_row['photo']); ?>" alt="<?php echo htmlspecialchars($group_row['group_name']); ?>">
+                            <img class="rounded-full" src="<?= 'admin/' . htmlspecialchars($group_row['photo'] ?? ''); ?>" alt="<?php echo htmlspecialchars($group_row['group_name']); ?>">
                         </div>
                         <h2 class="text-xl font-semibold text-black"><?php echo htmlspecialchars($group_row['group_name']); ?></h2>
                         <p class="text-sm font-thin text-gray-600 text-center mt-4"><?php echo mb_strimwidth(htmlspecialchars($group_row['description']), 0, 110, " ...", 'UTF-8'); ?></p>
@@ -188,7 +186,7 @@
                             <div class="carousel-slide grid grid-cols-1 md:grid-cols-3 gap-6 min-w-full px-4 items-stretch h-full">
                                 <?php foreach ($chunk as $row): ?>
                                     <div class="border shadow-lg rounded-lg overflow-hidden bg-white h-full flex flex-col">
-                                        <img src="<?= 'admin/' . htmlspecialchars($row['photo']); ?>" alt="<?= htmlspecialchars($row['title']); ?>" class="w-full h-48 object-cover">
+                                        <img src="<?= 'admin/' . htmlspecialchars($row['photo'] ?? ''); ?>" alt="<?= htmlspecialchars($row['title']); ?>" class="w-full h-48 object-cover">
                                         <div class="p-4 flex-1 flex flex-col justify-between">
                                             <h2 class="text-xl font-semibold"><?= htmlspecialchars($row['title']); ?></h2>
                                             <p class="text-gray-600 text-sm mt-2"><?php echo nl2br(htmlspecialchars($row['description'])); ?></p>

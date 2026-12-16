@@ -129,7 +129,7 @@
                     <p class="mt-4 font-extralight text-[#818181] text-sm xl:text-lg"><?= htmlspecialchars($detail['program_place']) ?></p>
                 </div>
                 <div class="flex justify-center mt-10">
-                    <img src="<?= 'admin/' . htmlspecialchars($detail['photo']) ?>" alt="<?= htmlspecialchars($detail['program_name']) ?>" class="w-[900px] h-[500px] object-cover rounded-[20px]">
+                    <img src="<?= 'admin/' . htmlspecialchars($detail['photo'] ?? '') ?>" alt="<?= htmlspecialchars($detail['program_name']) ?>" class="w-[900px] h-[500px] object-cover rounded-[20px]">
                 </div>
                 <p class="mt-20 mx-auto max-w-4xl px-4 text-justify text-xl leading-relaxed text-[#23281c] xl:text-2xl">
                     <?= nl2br(htmlspecialchars($detail['description'])) ?>

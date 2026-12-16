@@ -1,28 +1,23 @@
 <?php
-    session_start();
-    if (!isset($_SESSION['admin_logged_in'])) {
-        header("Location: login.php");
-        exit();
-    }
+    require_once __DIR__ . "/includes/helpers.php";
+    require_admin();
 
     // Memasukkan file koneksi database
     require_once __DIR__ . "/../config.php";
 
     // Ambil nama admin berdasarkan sesi login
-    $admin_id = $_SESSION['admin_id'] ?? 1; // Gantilah dengan cara penyimpanan sesi Anda
+    $admin_id = (int) ($_SESSION['admin_id'] ?? 0);
+    $admin_name = "Admin"; // Default jika tidak ditemukan
 
-    $query = "SELECT name FROM admin WHERE id = ?";
-    $stmt = $conn->prepare($query);
-    $stmt->bind_param("i", $admin_id);
-    $stmt->execute();
-    $result = $stmt->get_result();
-
-    // Periksa apakah ada hasil
-    if ($result->num_rows > 0) {
-        $row = $result->fetch_assoc();
-        $admin_name = $row['name'];
-    } else {
-        $admin_name = "Admin"; // Default jika tidak ditemukan
+    if ($admin_id > 0) {
+        $stmt = $conn->prepare("SELECT name FROM admin WHERE id = ?");
+        $stmt->bind_param("i", $admin_id);
+        $stmt->execute();
+        $row = $stmt->get_result()->fetch_assoc();
+        if ($row) {
+            $admin_name = $row['name'];
+        }
+        $stmt->close();
     }
 
     // Ambil jumlah total data dari tabel structure
@@ -50,9 +45,7 @@
     $merchandise_row = $merchandise_result->fetch_assoc();
     $total_merchandise = $merchandise_row['total'];
 
-    // Tutup koneksi
-    $stmt->close();
-    $conn->close();
+    $active_menu = 'dashboard';
 ?>
 
 <!DOCTYPE html>
@@ -65,28 +58,17 @@
 </head>
 <body class="bg-gray-100 flex">
 
-    <!-- Sidebar -->
-    <aside class="w-64 bg-blue-900 text-white h-screen p-6 fixed">
-        <h2 class="text-2xl font-bold mb-6">Admin Panel</h2>
-        <nav>
-            <ul>
-                <li class="mb-4"><a href="dashboard.php" class="block py-2 px-4 rounded bg-blue-700">🏠 Dashboard</a></li>
-                <li class="mb-4"><a href="structure.php" class="block py-2 px-4 rounded hover:bg-blue-700">🏢 Struktur Organisasi</a></li>
-                <li class="mb-4"><a href="program.php" class="block py-2 px-4 rounded hover:bg-blue-700">📋 Program Kerja</a></li>
-                <li class="mb-4"><a href="information.php" class="block py-2 px-4 rounded hover:bg-blue-700">ℹ️ Informasi</a></li>
-                <li class="mb-4"><a href="study_group.php" class="block py-2 px-4 rounded hover:bg-blue-700">📚 Kelompok Studi</a></li>
-                <li class="mb-4"><a href="merchandise.php" class="block py-2 px-4 rounded hover:bg-blue-700">🎁 Merchandise</a></li>
-                <li class="mt-6"><a href="logout.php" class="block py-2 px-4 rounded bg-red-600 hover:bg-red-700">🔴 Logout</a></li>
-            </ul>
-        </nav>
-    </aside>
+    <?php include __DIR__ . "/includes/sidebar.php"; ?>
 
     <!-- Main Content -->
     <main class="flex-1 p-8 ml-64 h-screen overflow-auto">
         <!-- Header -->
         <div class="bg-white shadow-md p-4 rounded-lg flex justify-between items-center mb-6">
-            <h1 class="text-xl font-bold">Welcome, <?php echo htmlspecialchars($admin_name); ?></h1>
+            <h1 class="text-xl font-bold">Welcome, <?php echo e($admin_name); ?></h1>
+            <a href="register.php" class="bg-blue-500 text-white px-4 py-2 rounded text-sm">+ Tambah Admin</a>
         </div>
+
+        <?php echo flash_render(); ?>
 
         <!-- Dashboard Cards -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">

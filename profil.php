@@ -269,7 +269,7 @@
                             <?php if ($row['division'] === 'Badan Pengurus Inti' && $row['position'] === 'Ketua Umum'): ?>
                                 <!-- Profile -->
                                 <div class="profile-card flex flex-col items-center justify-center lg:px-10" data-aos="zoom-in" data-aos-duration="800">
-                                    <img src="<?= 'admin/' . htmlspecialchars($row['photo']); ?>" alt="<?= htmlspecialchars($row['name']); ?>" class="mx-auto w-[400px] h-full object-cover rounded-lg" />
+                                    <img src="<?= 'admin/' . htmlspecialchars($row['photo'] ?? ''); ?>" alt="<?= htmlspecialchars($row['name']); ?>" class="mx-auto w-[400px] h-full object-cover rounded-lg" />
                                     <h1 class="text-xl font-extrabold mt-5"><?= htmlspecialchars($row['name']); ?></h1>
                                     <p class="text-sm font-normal mt-2"><?= htmlspecialchars($row['position']); ?></p>
                                 </div>
@@ -300,7 +300,7 @@
                             <?php if ($row['division'] === 'Badan Pengurus Inti' && $row['position'] === 'Sekretaris Umum'): ?>
                                 <!-- Profile -->
                                 <div class="profile-card flex flex-col items-center justify-center lg:px-10" data-aos="zoom-in" data-aos-duration="800">
-                                    <img src="<?= 'admin/' . htmlspecialchars($row['photo']); ?>" alt="<?= htmlspecialchars($row['name']); ?>" class="mx-auto w-[400px] h-full object-cover rounded-lg" />
+                                    <img src="<?= 'admin/' . htmlspecialchars($row['photo'] ?? ''); ?>" alt="<?= htmlspecialchars($row['name']); ?>" class="mx-auto w-[400px] h-full object-cover rounded-lg" />
                                     <h1 class="text-xl font-extrabold mt-5"><?= htmlspecialchars($row['name']); ?></h1>
                                     <p class="text-sm font-normal mt-2"><?= htmlspecialchars($row['position']); ?></p>
                                 </div>
@@ -331,7 +331,7 @@
                             <?php if ($row['division'] === 'Badan Pengurus Inti' && $row['position'] === 'Bendahara Umum'): ?>
                                 <!-- Profile -->
                                 <div class="profile-card flex flex-col items-center justify-center lg:px-10" data-aos="zoom-in" data-aos-duration="800">
-                                    <img src="<?= 'admin/' . htmlspecialchars($row['photo']); ?>" alt="<?= htmlspecialchars($row['name']); ?>" class="mx-auto w-[400px] h-full object-cover rounded-lg" />
+                                    <img src="<?= 'admin/' . htmlspecialchars($row['photo'] ?? ''); ?>" alt="<?= htmlspecialchars($row['name']); ?>" class="mx-auto w-[400px] h-full object-cover rounded-lg" />
                                     <h1 class="text-xl font-extrabold mt-5"><?= htmlspecialchars($row['name']); ?></h1>
                                     <p class="text-sm font-normal mt-2"><?= htmlspecialchars($row['position']); ?></p>
                                 </div>
@@ -362,7 +362,7 @@
                             <?php if ($row['division'] === 'Biro Kesekretariatan'): ?>
                                 <!-- Profile -->
                                 <div class="profile-card flex flex-col items-center justify-center lg:px-10" data-aos="zoom-in" data-aos-duration="800">
-                                    <img src="<?= 'admin/' . htmlspecialchars($row['photo']); ?>" alt="<?= htmlspecialchars($row['name']); ?>" class="mx-auto w-[400px] h-full object-cover rounded-lg" />
+                                    <img src="<?= 'admin/' . htmlspecialchars($row['photo'] ?? ''); ?>" alt="<?= htmlspecialchars($row['name']); ?>" class="mx-auto w-[400px] h-full object-cover rounded-lg" />
                                     <h1 class="text-xl font-extrabold mt-5"><?= htmlspecialchars($row['name']); ?></h1>
                                     <p class="text-sm font-normal mt-2"><?= htmlspecialchars($row['position']); ?></p>
                                 </div>
@@ -393,7 +393,7 @@
                             <?php if ($row['division'] === 'Biro Usaha'): ?>
                                 <!-- Profile -->
                                 <div class="profile-card flex flex-col items-center justify-center lg:px-10" data-aos="zoom-in" data-aos-duration="800">
-                                    <img src="<?= 'admin/' . htmlspecialchars($row['photo']); ?>" alt="<?= htmlspecialchars($row['name']); ?>" class="mx-auto w-[400px] h-full object-cover rounded-lg" />
+                                    <img src="<?= 'admin/' . htmlspecialchars($row['photo'] ?? ''); ?>" alt="<?= htmlspecialchars($row['name']); ?>" class="mx-auto w-[400px] h-full object-cover rounded-lg" />
                                     <h1 class="text-xl font-extrabold mt-5"><?= htmlspecialchars($row['name']); ?></h1>
                                     <p class="text-sm font-normal mt-2"><?= htmlspecialchars($row['position']); ?></p>
                                 </div>
@@ -424,7 +424,7 @@
                             <?php if ($row['division'] === 'Biro Medkominfo'): ?>
                                 <!-- Profile -->
                                 <div class="profile-card flex flex-col items-center justify-center lg:px-10" data-aos="zoom-in" data-aos-duration="800">
-                                    <img src="<?= 'admin/' . htmlspecialchars($row['photo']); ?>" alt="<?= htmlspecialchars($row['name']); ?>" class="mx-auto w-[400px] h-full object-cover rounded-lg" />
+                                    <img src="<?= 'admin/' . htmlspecialchars($row['photo'] ?? ''); ?>" alt="<?= htmlspecialchars($row['name']); ?>" class="mx-auto w-[400px] h-full object-cover rounded-lg" />
                                     <h1 class="text-xl font-extrabold mt-5"><?= htmlspecialchars($row['name']); ?></h1>
                                     <p class="text-sm font-normal mt-2"><?= htmlspecialchars($row['position']); ?></p>
                                 </div>
@@ -455,7 +455,7 @@
                             <?php if ($row['division'] === 'Hubungan Luar'): ?>
                                 <!-- Profile -->
                                 <div class="profile-card flex flex-col items-center justify-center lg:px-10" data-aos="zoom-in" data-aos-duration="800">
-                                    <img src="<?= 'admin/' . htmlspecialchars($row['photo']); ?>" alt="<?= htmlspecialchars($row['name']); ?>" class="mx-auto w-[400px] h-full object-cover rounded-lg" />
+                                    <img src="<?= 'admin/' . htmlspecialchars($row['photo'] ?? ''); ?>" alt="<?= htmlspecialchars($row['name']); ?>" class="mx-auto w-[400px] h-full object-cover rounded-lg" />
                                     <h1 class="text-xl font-extrabold mt-5"><?= htmlspecialchars($row['name']); ?></h1>
                                     <p class="text-sm font-normal mt-2"><?= htmlspecialchars($row['position']); ?></p>
                                 </div>
@@ -486,7 +486,7 @@
                             <?php if ($row['division'] === 'PSDM'): ?>
                                 <!-- Profile -->
                                 <div class="profile-card flex flex-col items-center justify-center lg:px-10" data-aos="zoom-in" data-aos-duration="800">
-                                    <img src="<?= 'admin/' . htmlspecialchars($row['photo']); ?>" alt="<?= htmlspecialchars($row['name']); ?>" class="mx-auto w-[400px] h-full object-cover rounded-lg" />
+                                    <img src="<?= 'admin/' . htmlspecialchars($row['photo'] ?? ''); ?>" alt="<?= htmlspecialchars($row['name']); ?>" class="mx-auto w-[400px] h-full object-cover rounded-lg" />
                                     <h1 class="text-xl font-extrabold mt-5"><?= htmlspecialchars($row['name']); ?></h1>
                                     <p class="text-sm font-normal mt-2"><?= htmlspecialchars($row['position']); ?></p>
                                 </div>
@@ -517,7 +517,7 @@
                             <?php if ($row['division'] === 'Sosial Lingkungan'): ?>
                                 <!-- Profile -->
                                 <div class="profile-card flex flex-col items-center justify-center lg:px-10" data-aos="zoom-in" data-aos-duration="800">
-                                    <img src="<?= 'admin/' . htmlspecialchars($row['photo']); ?>" alt="<?= htmlspecialchars($row['name']); ?>" class="mx-auto w-[400px] h-full object-cover rounded-lg" />
+                                    <img src="<?= 'admin/' . htmlspecialchars($row['photo'] ?? ''); ?>" alt="<?= htmlspecialchars($row['name']); ?>" class="mx-auto w-[400px] h-full object-cover rounded-lg" />
                                     <h1 class="text-xl font-extrabold mt-5"><?= htmlspecialchars($row['name']); ?></h1>
                                     <p class="text-sm font-normal mt-2"><?= htmlspecialchars($row['position']); ?></p>
                                 </div>
@@ -548,7 +548,7 @@
                             <?php if ($row['division'] === 'Keprofesian'): ?>
                                 <!-- Profile -->
                                 <div class="profile-card flex flex-col items-center justify-center lg:px-10" data-aos="zoom-in" data-aos-duration="800">
-                                    <img src="<?= 'admin/' . htmlspecialchars($row['photo']); ?>" alt="<?= htmlspecialchars($row['name']); ?>" class="mx-auto w-[400px] h-full object-cover rounded-lg" />
+                                    <img src="<?= 'admin/' . htmlspecialchars($row['photo'] ?? ''); ?>" alt="<?= htmlspecialchars($row['name']); ?>" class="mx-auto w-[400px] h-full object-cover rounded-lg" />
                                     <h1 class="text-xl font-extrabold mt-5"><?= htmlspecialchars($row['name']); ?></h1>
                                     <p class="text-sm font-normal mt-2"><?= htmlspecialchars($row['position']); ?></p>
                                 </div>
@@ -579,7 +579,7 @@
                             <?php if ($row['division'] === 'Kerumahtanggaan'): ?>
                                 <!-- Profile -->
                                 <div class="profile-card flex flex-col items-center justify-center lg:px-10" data-aos="zoom-in" data-aos-duration="800">
-                                    <img src="<?= 'admin/' . htmlspecialchars($row['photo']); ?>" alt="<?= htmlspecialchars($row['name']); ?>" class="mx-auto w-[400px] h-full object-cover rounded-lg" />
+                                    <img src="<?= 'admin/' . htmlspecialchars($row['photo'] ?? ''); ?>" alt="<?= htmlspecialchars($row['name']); ?>" class="mx-auto w-[400px] h-full object-cover rounded-lg" />
                                     <h1 class="text-xl font-extrabold mt-5"><?= htmlspecialchars($row['name']); ?></h1>
                                     <p class="text-sm font-normal mt-2"><?= htmlspecialchars($row['position']); ?></p>
                                 </div>
@@ -610,7 +610,7 @@
                             <?php if ($row['division'] === 'Advokesma'): ?>
                                 <!-- Profile -->
                                 <div class="profile-card flex flex-col items-center justify-center lg:px-10" data-aos="zoom-in" data-aos-duration="800">
-                                    <img src="<?= 'admin/' . htmlspecialchars($row['photo']); ?>" alt="<?= htmlspecialchars($row['name']); ?>" class="mx-auto w-[400px] h-full object-cover rounded-lg" />
+                                    <img src="<?= 'admin/' . htmlspecialchars($row['photo'] ?? ''); ?>" alt="<?= htmlspecialchars($row['name']); ?>" class="mx-auto w-[400px] h-full object-cover rounded-lg" />
                                     <h1 class="text-xl font-extrabold mt-5"><?= htmlspecialchars($row['name']); ?></h1>
                                     <p class="text-sm font-normal mt-2"><?= htmlspecialchars($row['position']); ?></p>
                                 </div>

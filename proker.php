@@ -151,7 +151,7 @@
                             <div class="carousel-slide grid grid-cols-1 md:grid-cols-3 gap-6 min-w-full px-4 items-stretch h-full">
                                 <?php foreach ($chunk as $row): ?>
                                     <div class="border shadow-lg rounded-lg overflow-hidden bg-white h-full flex flex-col">
-                                        <img src="<?= 'admin/' . htmlspecialchars($row['photo']); ?>" alt="<?= htmlspecialchars($row['program_name']); ?>" class="w-full h-48 object-cover">
+                                        <img src="<?= 'admin/' . htmlspecialchars($row['photo'] ?? ''); ?>" alt="<?= htmlspecialchars($row['program_name']); ?>" class="w-full h-48 object-cover">
                                         <div class="p-4 flex-1 flex flex-col justify-between">
                                             <h2 class="text-xl font-semibold"><?= htmlspecialchars($row['program_name']); ?></h2>
                                             <p class="text-gray-600 text-sm mt-2">

@@ -169,7 +169,7 @@
                             <div class="swiper-wrapper">
                                 <?php foreach ($images as $image): ?>
                                     <div class="swiper-slide">
-                                        <img src="<?= 'admin/' . htmlspecialchars($image['image_path']) ?>" 
+                                        <img src="<?= 'admin/' . htmlspecialchars($image['image_path'] ?? '') ?>" 
                                             alt="<?= htmlspecialchars($merchandise['merch_name']) ?>" 
                                             class="w-full h-full object-contain rounded-lg shadow-md">
                                     </div>

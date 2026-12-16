@@ -1,23 +1,38 @@
 # =========================================
-# .htaccess untuk menaikkan limit upload
+# .htaccess admin: batas upload & keamanan
 # =========================================
 
-# Aktifkan mode rewrite (kalau perlu)
-<IfModule mod_rewrite.c>
-    RewriteEngine On
+# Batas upload untuk PHP sebagai modul Apache / LiteSpeed.
+# (Untuk PHP-FPM/CGI direktif php_value tidak berlaku dan bisa menyebabkan
+#  error 500, jadi dibungkus IfModule. Gunakan .user.ini pada kasus itu.)
+<IfModule mod_php.c>
+    php_value upload_max_filesize 20M
+    php_value post_max_size 25M
+    php_value max_execution_time 300
+    php_value max_input_time 300
+    php_value max_file_uploads 50
+</IfModule>
+<IfModule mod_php7.c>
+    php_value upload_max_filesize 20M
+    php_value post_max_size 25M
+    php_value max_execution_time 300
+    php_value max_input_time 300
+    php_value max_file_uploads 50
+</IfModule>
+<IfModule mod_php8.c>
+    php_value upload_max_filesize 20M
+    php_value post_max_size 25M
+    php_value max_execution_time 300
+    php_value max_input_time 300
+    php_value max_file_uploads 50
+</IfModule>
+<IfModule LiteSpeed>
+    php_value upload_max_filesize 20M
+    php_value post_max_size 25M
+    php_value max_execution_time 300
+    php_value max_input_time 300
+    php_value max_file_uploads 50
 </IfModule>
 
-# Batas maksimal upload file
-php_value upload_max_filesize 20M
-
-# Batas maksimal total data POST
-php_value post_max_size 25M
-
-# Maksimal execution time (detik)
-php_value max_execution_time 300
-
-# Maksimal input parsing time (detik)
-php_value max_input_time 300
-
-# Maksimal jumlah file upload per request
-php_value max_file_uploads 50
+# Jangan tampilkan daftar isi folder
+Options -Indexes

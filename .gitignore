@@ -1,0 +1,14 @@
+# Log error server (berisi path server & riwayat error)
+error_log
+**/error_log
+*.log
+
+# Dump database mentah (memuat email & hash password admin) - jangan di-commit
+/kehutana_hmktub.sql
+
+# File lokal / editor
+.env
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

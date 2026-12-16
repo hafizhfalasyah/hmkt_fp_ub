@@ -1,36 +1,39 @@
 <?php
-    session_start();
+    require_once __DIR__ . "/includes/helpers.php";
+    admin_session_start();
     require_once __DIR__ . "/../config.php";
 
-    if ($_SERVER["REQUEST_METHOD"] == "POST") {
-        $email = $_POST['email'];
-        $password = $_POST['password'];
+    // Sudah login: langsung ke dashboard
+    if (!empty($_SESSION['admin_logged_in'])) {
+        redirect("dashboard.php");
+    }
 
-        // Ambil password dari database
-        $stmt = $conn->prepare("SELECT password FROM admin WHERE email = ?");
+    if ($_SERVER["REQUEST_METHOD"] == "POST") {
+        $email = trim($_POST['email'] ?? '');
+        $password = $_POST['password'] ?? '';
+
+        // Ambil data admin dari database
+        $stmt = $conn->prepare("SELECT id, name, password FROM admin WHERE email = ?");
         $stmt->bind_param("s", $email);
         $stmt->execute();
-        $stmt->store_result();
+        $admin = $stmt->get_result()->fetch_assoc();
 
-        if ($stmt->num_rows > 0) {
-            $stmt->bind_result($stored_password);
-            $stmt->fetch();
-
+        if ($admin) {
             // Cek apakah password yang dimasukkan cocok dengan yang ada di database (hashed password)
-            if (password_verify($password, $stored_password)) {
+            if (password_verify($password, $admin['password'])) {
+                session_regenerate_id(true);
                 $_SESSION['admin_logged_in'] = true;
+                $_SESSION['admin_id'] = (int) $admin['id'];
                 $_SESSION['email'] = $email;
-                header("Location: dashboard.php");
-                exit();
+                redirect("dashboard.php");
             } else {
                 $error = "Email atau password salah!";
             }
         } else {
-            $error = "Email tidak terdaftar!";
+            $error = "Email atau password salah!";
         }
 
         $stmt->close();
-        $conn->close();
     }
 ?>
 
@@ -47,13 +50,13 @@
         <h2 class="text-2xl font-semibold text-center mb-4">Login Admin</h2>
 
         <?php if (isset($error)) : ?>
-            <p class="text-red-500 text-sm text-center"><?php echo $error; ?></p>
+            <p class="text-red-500 text-sm text-center"><?php echo e($error); ?></p>
         <?php endif; ?>
 
         <form method="POST" class="space-y-4">
             <div>
                 <label for="email" class="block text-sm font-medium text-gray-700">Email</label>
-                <input type="email" id="email" name="email" required class="mt-1 block w-full p-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500">
+                <input type="email" id="email" name="email" required value="<?php echo e($_POST['email'] ?? ''); ?>" class="mt-1 block w-full p-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500">
             </div>
             <div>
                 <label for="password" class="block text-sm font-medium text-gray-700">Password</label>
@@ -61,11 +64,6 @@
             </div>
             <button type="submit" class="w-full bg-blue-500 text-white py-2 rounded-lg hover:bg-blue-600 transition">Login</button>
         </form>
-
-        <!-- Tambahan Link Register -->
-        <p class="text-sm text-center text-gray-600 mt-4">
-            Belum punya akun? <a href="register.php" class="text-blue-500 hover:underline">Daftar di sini</a>
-        </p>
     </div>
 </body>
 </html>

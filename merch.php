@@ -162,7 +162,7 @@
                         <!-- Gambar -->
                         <div class="relative w-full h-52">
                             <img class="w-full h-full object-cover rounded-xl" 
-                                src="<?= 'admin/' . htmlspecialchars($row['image']); ?>" 
+                                src="<?= 'admin/' . htmlspecialchars($row['image'] ?? ''); ?>" 
                                 alt="<?= htmlspecialchars($row['merch_name']) ?>" />
                         </div>
                         
